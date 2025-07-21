@@ -27,8 +27,6 @@ export class CoinGecoData {
     return this.httpClient.get<LiveDataRecordInterface[]>(this.marketDataUrl());
   }
 
-  public coinsHistoryData$: Observable<[TimeStampPriceInterface]> = new Observable<[TimeStampPriceInterface]>();
-
   constructor() {
     console.log("CoinGecoData constructor");
     this.httpClient = inject(HttpClient);
