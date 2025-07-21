@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TimeRangeSellector } from './time-range-selector';
+import { TimeRangeSelector } from './time-range-selector';
 
-describe('TimeRangeSellector', () => {
-  let component: TimeRangeSellector;
-  let fixture: ComponentFixture<TimeRangeSellector>;
+describe('TimeRangeSelector', () => {
+  let component: TimeRangeSelector;
+  let fixture: ComponentFixture<TimeRangeSelector>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TimeRangeSellector]
+      imports: [TimeRangeSelector]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TimeRangeSellector);
+    fixture = TestBed.createComponent(TimeRangeSelector);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

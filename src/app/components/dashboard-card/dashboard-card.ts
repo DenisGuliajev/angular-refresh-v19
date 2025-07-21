@@ -8,6 +8,9 @@ import {ChartConfiguration, ChartType} from 'chart.js';
 import {TileDataInterface} from '../../dictinary/tile-data-interface';
 import {NgIf} from '@angular/common';
 import {CoinGecoData} from '../../services/coin-geco-data';
+import {Subscription} from 'rxjs';
+import {ChartData} from '../../dictinary/coin-historical-date-range-data-interface';
+import {format, fromUnixTime} from 'date-fns';
 
 @Component({
   selector: 'app-dashboard-card',
@@ -25,8 +28,9 @@ import {CoinGecoData} from '../../services/coin-geco-data';
 export class DashboardCard implements OnInit, AfterViewInit {
   @ViewChild(BaseChartDirective) chart!: BaseChartDirective;
   @Input() card!: TileDataInterface;
+  private subscription = new Subscription();
   private coinGecoData = inject(CoinGecoData)
-  public chartData: ChartConfiguration['data'] | undefined;
+  public chartData: ChartData | undefined;
   public chartType: ChartType = 'line';
   public chartWidth = 0;
   public chartHeight = 0;
@@ -37,12 +41,12 @@ export class DashboardCard implements OnInit, AfterViewInit {
     this.updateChart();
   }
   ngOnInit(): void {
-    console.log(this.card);
+    this.updateTimeFrame(7);
     this.chartData = {
-      labels: ['January', 'February', 'March', 'April', 'May', 'June', 'January', 'February', 'March', 'April'],
+      labels: [],
       datasets: [
         {
-          data: [65, 59, 80, 81, 56, 55, 21, 35, 45, 50],
+          data: [],
           borderColor: 'rgb(75, 192, 192)',
           backgroundColor: 'rgba(75, 192, 192, 0.2)',
           tension: 0.1
@@ -54,10 +58,10 @@ export class DashboardCard implements OnInit, AfterViewInit {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          display: true,
+          display: false,
         },
         title: {
-          display: true,
+          display: false,
           text: this.card.title
         }
       },
@@ -92,9 +96,38 @@ export class DashboardCard implements OnInit, AfterViewInit {
     this.updateChart();
   }
   updateTimeFrame(number: number) {
-    this.coinGecoData.coinHistoricalDateRangeData$(this.card.title, 'usd', number)
-      .subscribe({
-      })
+    this.subscription.add(
+      this.coinGecoData.coinHistoricalDateRangeData$(this.card.title, 'usd', number)
+        .subscribe({
+          next: value => {
+            console.log(value)
+            const newChartData: ChartData = {
+              labels: [],
+              datasets: [
+                {
+                  data: [],
+                  borderColor: 'rgb(75, 192, 192)',
+                  backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                  tension: 0.1
+                }
+              ]
+            };
+            value.prices.forEach(price => {
+              newChartData.labels.push( format(fromUnixTime(price[0]/1000), 'dd/MM/yyyy'))
+              newChartData.datasets[0].data.push(price[1])
+            })
+            this.chartData = newChartData
+
+          },
+          error: error => {
+            console.log(error)
+          },
+          complete: () => {
+            console.log('complete')
+          }
+        })
+    )
+
   }
 
   private updateChart() {

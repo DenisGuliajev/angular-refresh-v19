@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {LiveDataRecordInterface} from '../dictinary/live-data-record=interface';
-import {TimeStampPriceInterface} from '../dictinary/time-stamp-price-interface';
+import {CoinHistoricalDateRangeDataInterface} from '../dictinary/coin-historical-date-range-data-interface';
 
 @Injectable({
   providedIn: 'root'
@@ -18,8 +18,8 @@ export class CoinGecoData {
     return this.apiUpl + 'coins/' + coinId + '/market_chart?vs_currency=' + currency + '&days=' + durationDays
   }
 
-  public coinHistoricalDateRangeData$ = (coinId: string, currency = 'usd', durationDays = 30): Observable<TimeStampPriceInterface[]> => {
-    return this.httpClient.get<TimeStampPriceInterface[]>(this.apiHistoryUrl(coinId, currency, durationDays));
+  public coinHistoricalDateRangeData$ = (coinId: string, currency = 'usd', durationDays = 30): Observable<CoinHistoricalDateRangeDataInterface> => {
+    return this.httpClient.get<CoinHistoricalDateRangeDataInterface>(this.apiHistoryUrl(coinId, currency, durationDays));
   }
 
 

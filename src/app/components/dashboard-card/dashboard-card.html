@@ -1,17 +1,16 @@
 <mat-card class="dashboard-card" *ngIf="card">
   <mat-card-header>
     <mat-card-title>
-      <button mat-icon-button
-              class="more-button"
-              [matMenuTriggerFor]="menu"
-              aria-label="Toggle menu">
-        <mat-icon>more_vert</mat-icon>
-      </button>
-      <mat-menu #menu="matMenu" xPosition="before">
-        <button mat-menu-item (click)="onExpandCard()">Expand</button>
-        <button mat-menu-item (click)="onShrinkCard()">Shrink</button>
-        <button mat-menu-item [matMenuTriggerFor]="timeIntervals">Interval</button>
-      </mat-menu>
+      <div class="header-row">
+        <h4>{{card.title}}</h4>
+        <button mat-icon-button
+                class="more-button"
+                [matMenuTriggerFor]="menu"
+                aria-label="Toggle menu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+      </div>
+
     </mat-card-title>
   </mat-card-header>
   <mat-card-content class="dashboard-card-content">
@@ -29,8 +28,13 @@
 </mat-card>
 
 
+<mat-menu #menu="matMenu" xPosition="after">
+  <button mat-menu-item (click)="onExpandCard()">Expand</button>
+  <button mat-menu-item (click)="onShrinkCard()">Shrink</button>
+  <button mat-menu-item [matMenuTriggerFor]="timeIntervals">Interval</button>
+</mat-menu>
 <mat-menu #timeIntervals="matMenu">
   <button mat-menu-item (click)="updateTimeFrame(7)">7</button>
-  <button mat-menu-item>30</button>
-  <button mat-menu-item>60</button>
+  <button mat-menu-item  (click)="updateTimeFrame(30)">30</button>
+  <button mat-menu-item  (click)="updateTimeFrame(60)">60</button>
 </mat-menu>

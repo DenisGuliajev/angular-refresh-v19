@@ -28,3 +28,13 @@
   display: flex;
   flex: 1;
 }
+.header-row {
+  h4 {
+     margin-bottom: 0;
+    margin-top: 0;
+   }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
