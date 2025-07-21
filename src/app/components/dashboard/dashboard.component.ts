@@ -1,17 +1,13 @@
 import {Component, inject, OnDestroy, OnInit} from '@angular/core';
-import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
-import {map} from 'rxjs/operators';
-import {AsyncPipe} from '@angular/common';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {DashboardCard} from '../dashboard-card/dashboard-card';
-import {Observable, Subscription} from 'rxjs';
+import {Subscription} from 'rxjs';
 import {CoinGecoData} from '../../services/coin-geco-data';
 import {LiveDataRecordInterface} from '../../dictinary/live-data-record=interface';
-import {ChartConfiguration} from 'chart.js';
 import {MatDialog} from '@angular/material/dialog';
 import {CryptoSelectorPopUpComponent} from '../crypto-selector-pop-up/crypto-selector-pop-up.component';
 import {TileDataInterface} from '../../dictinary/tile-data-interface';
@@ -21,7 +17,6 @@ import {TileDataInterface} from '../../dictinary/tile-data-interface';
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
   imports: [
-    AsyncPipe,
     MatGridListModule,
     MatMenuModule,
     MatIconModule,
@@ -77,9 +72,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     });
   }
-
-
-  private breakpointObserver = inject(BreakpointObserver);
 
   /** Based on the screen size, switch from standard to one column per row */
   cards: TileDataInterface[] = [];
