@@ -1,0 +1,16 @@
+<h1 mat-dialog-title>{{ data.title }}</h1>
+<div mat-dialog-content>
+  <p>Enter the name for your new item:</p>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Item Name</mat-label>
+    <mat-select [(ngModel)]="selectedId">
+      @for (coin of data.coins; track coin) {
+        <mat-option [value]="coin.id">{{coin.id}}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="!selectedId" (click)="onAdd()">Add</button>
+</div>

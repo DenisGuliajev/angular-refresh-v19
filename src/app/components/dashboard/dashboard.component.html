@@ -1,11 +1,17 @@
 <div class="grid-container">
-  <h1 class="mat-h1">Dashboard</h1>
+  <div class="dashboard-header">
+    <h1 class="mat-h1">Dashboard</h1>
+    <button mat-raised-button color="primary" (click)="openAddDialog()" class="add-button">
+      <mat-icon>add</mat-icon>
+      Add
+    </button>
+  </div>
+
   <mat-grid-list cols="2" rowHeight="350px">
-    @for (card of cards | async; track card) {
+    @for (card of cards; track card) {
       <mat-grid-tile [colspan]="card.cols" [rowspan]="card.rows">
         <app-dashboard-card
-          [card]="card"
-          [chartData]="chartData">
+          [card]="card">
         </app-dashboard-card>
       </mat-grid-tile>
     }

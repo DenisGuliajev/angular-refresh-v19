@@ -1,10 +1,10 @@
-import { Component, Input, AfterViewInit, ViewChild, HostListener } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatMenuModule } from '@angular/material/menu';
-import { BaseChartDirective } from 'ng2-charts';
-import { ChartConfiguration, ChartType } from 'chart.js';
+import {Component, Input, AfterViewInit, ViewChild, HostListener} from '@angular/core';
+import {MatCardModule} from '@angular/material/card';
+import {MatIconModule} from '@angular/material/icon';
+import {MatButtonModule} from '@angular/material/button';
+import {MatMenuModule} from '@angular/material/menu';
+import {BaseChartDirective} from 'ng2-charts';
+import {ChartConfiguration, ChartType} from 'chart.js';
 
 @Component({
   selector: 'app-dashboard-card',
@@ -26,9 +26,17 @@ export class DashboardCard implements AfterViewInit {
     title: ""
   };
   @Input() chartData: ChartConfiguration['data'] = {
-    labels: [],
-    datasets: []
-  };
+    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'January', 'February', 'March', 'April'],
+    datasets: [
+      {
+        label: 'Bitcoin Price',
+        data: [65, 59, 80, 81, 56, 55, 21, 35, 45, 50],
+        borderColor: 'rgb(75, 192, 192)',
+        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+        tension: 0.1
+      }
+    ]
+  }
 
   // Moved from DashboardComponent
   public chartType: ChartType = 'line';

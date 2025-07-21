@@ -1,4 +1,14 @@
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.add-button {
+  margin-left: auto; /* This pushes the button to the right */
+}
+
 .grid-container {
   margin: 20px;
 }
-
