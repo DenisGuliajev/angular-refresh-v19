@@ -18,6 +18,10 @@ export class CoinGecoData {
     return this.apiUpl + 'coins/' + coinId + '/market_chart?vs_currency=' + currency + '&days=' + durationDays
   }
 
+  public coinHistoricalDateRangeData$ = (coinId: string, currency = 'usd', durationDays = 30): Observable<TimeStampPriceInterface[]> => {
+    return this.httpClient.get<TimeStampPriceInterface[]>(this.apiHistoryUrl(coinId, currency, durationDays));
+  }
+
 
   public get coinsGeneralData$(): Observable<LiveDataRecordInterface[]> {
     return this.httpClient.get<LiveDataRecordInterface[]>(this.marketDataUrl());
