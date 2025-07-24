@@ -3,13 +3,16 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import {provideHttpClient} from '@angular/common/http';
-import {provideCharts, withDefaultRegisterables} from 'ng2-charts';
+import {provideCharts} from 'ng2-charts';
+import {CategoryScale,LinearScale, LineController, LineElement, PointElement, Tooltip} from 'chart.js';
 
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHttpClient(),
-    provideCharts(withDefaultRegisterables()),
+    provideCharts({
+      registerables: [LineController, CategoryScale, LinearScale, PointElement, LineElement, Tooltip]
+    }),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes)
   ]

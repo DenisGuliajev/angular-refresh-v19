@@ -21,13 +21,13 @@ export interface AddItemDialogData {
   imports: [
     MatDialogTitle,
     MatDialogContent,
-    MatFormField,
     MatLabel,
     MatDialogActions,
     MatButton,
     FormsModule,
     MatSelect,
-    MatOption
+    MatOption,
+    MatFormField
   ],
   templateUrl: './crypto-selector-pop-up.component.html',
   styleUrl: './crypto-selector-pop-up.component.scss'
