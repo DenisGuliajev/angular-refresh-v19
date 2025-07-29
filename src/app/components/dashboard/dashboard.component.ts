@@ -1,16 +1,15 @@
-import {Component, inject, OnDestroy, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {DashboardCard} from '../dashboard-card/dashboard-card';
-import {Subscription} from 'rxjs';
-import {CoinGecoData} from '../../services/coin-geco-data';
 import {LiveDataRecordInterface} from '../../dictinary/live-data-record=interface';
 import {MatDialog} from '@angular/material/dialog';
 import {CryptoSelectorPopUpComponent} from '../crypto-selector-pop-up/crypto-selector-pop-up.component';
 import {TileDataInterface} from '../../dictinary/tile-data-interface';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -25,27 +24,16 @@ import {TileDataInterface} from '../../dictinary/tile-data-interface';
     DashboardCard
   ]
 })
-export class DashboardComponent implements OnInit, OnDestroy {
+export class DashboardComponent implements OnInit {
   private dialog = inject(MatDialog);
   private coinsList: LiveDataRecordInterface[] = [];
+  private route = inject(ActivatedRoute);
 
-  private coinGecoData = inject(CoinGecoData)
-  private subscription: Subscription = new Subscription();
 
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
-    console.log("unsubscribed?", this.subscription)
-  }
 
   ngOnInit(): void {
-    this.subscription.add(
-      this.coinGecoData.coinsGeneralData$.subscribe(
-        (data: LiveDataRecordInterface[]) => {
-          this.coinsList = data;
-          console.log("data", data)
-        }
-      )
-    );
+    this.coinsList = this.route.snapshot.data['coinData'];
+
 
   }
 

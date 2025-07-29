@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import {coinDataResolver} from './resolvers/coin-data.resolver';
 
 export const routes: Routes = [
   {
@@ -10,6 +11,9 @@ export const routes: Routes = [
     path: 'dashboard',
     loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent),
     title: 'Dashboard',
+    resolve: {
+      coinData: coinDataResolver
+    },
     pathMatch: 'full',
   },
   {

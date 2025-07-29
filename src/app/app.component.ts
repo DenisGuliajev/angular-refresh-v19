@@ -11,8 +11,5 @@ import {MatIcon} from '@angular/material/icon';
   styleUrl: './app.component.scss'
 })
 export class App {
-  protected title = 'untitled';
-  constructor() {
-    console.log('App constructor');
-  }
+  protected title = 'Demo project'
 }

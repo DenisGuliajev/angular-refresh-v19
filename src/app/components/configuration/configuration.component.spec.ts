@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ConfigurationComponent } from './configuration.component';
+import {NoopAnimationsModule} from '@angular/platform-browser/animations';
 
 describe('Configuration', () => {
   let component: ConfigurationComponent;
@@ -8,7 +9,7 @@ describe('Configuration', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ConfigurationComponent]
+      imports: [ConfigurationComponent, NoopAnimationsModule]
     })
     .compileComponents();
 
